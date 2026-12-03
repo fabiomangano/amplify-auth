@@ -1,70 +1,152 @@
-# Getting Started with Create React App
+# Amplify Auth
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A React application providing cloud-based user authentication and identity management through **AWS Amplify and Amazon Cognito**.
 
-## Available Scripts
+The application integrates managed AWS authentication services with a React frontend, delegating user registration, authentication and session management to Amazon Cognito.
 
-In the project directory, you can run:
+## Features
 
-### `npm start`
+- User registration and authentication
+- Email verification
+- Password recovery
+- Authentication session management
+- Protected application content
+- User sign-out
+- AWS-managed identity infrastructure
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+## Architecture
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+```text
+React Application
+        │
+        ▼
+AWS Amplify SDK
+        │
+        ▼
+Amazon Cognito
+        │
+        ▼
+User Pool
+```
 
-### `npm test`
+The frontend uses the AWS Amplify Authenticator component to manage authentication flows and display protected content based on the user's authentication state.
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## Technology Stack
 
-### `npm run build`
+| Technology | Purpose |
+|---|---|
+| React | Frontend application |
+| JavaScript | Application logic |
+| AWS Amplify | Cloud service integration |
+| Amazon Cognito | Authentication and identity management |
+| Amplify UI | Authentication components |
+| AWS CloudFormation | Infrastructure provisioning |
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## Project Structure
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+```text
+.
+├── amplify/
+│   └── backend/
+│       └── auth/
+├── public/
+├── src/
+│   ├── App.js
+│   ├── aws-exports.js
+│   └── index.js
+└── package.json
+```
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+## Getting Started
 
-### `npm run eject`
+### Prerequisites
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+- Node.js
+- npm
+- AWS account
+- AWS Amplify CLI
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+### Installation
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+Clone the repository:
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+```bash
+git clone https://github.com/fabiomangano/amplify-react-graphql.git
+cd amplify-react-graphql
+```
 
-## Learn More
+Install the dependencies:
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+```bash
+npm install
+```
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+### AWS Configuration
 
-### Code Splitting
+Configure the Amplify CLI:
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+```bash
+amplify configure
+```
 
-### Analyzing the Bundle Size
+Associate the application with an Amplify environment in your AWS account and verify the backend configuration.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+Provision the configured AWS resources:
 
-### Making a Progressive Web App
+```bash
+amplify push
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+Ensure that `src/aws-exports.js` references the provisioned authentication infrastructure.
 
-### Advanced Configuration
+### Run the Application
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+```bash
+npm start
+```
 
-### Deployment
+Access the application at:
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+http://localhost:3000
 
-### `npm run build` fails to minify
+## Authentication Flow
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+1. The user registers or signs in through the Amplify Authenticator.
+2. Amazon Cognito validates the user's credentials.
+3. AWS Amplify manages the authentication session.
+4. The application renders protected content.
+5. The user can terminate the session by signing out.
+
+## Testing
+
+```bash
+npm test
+```
+
+## Production Build
+
+```bash
+npm run build
+```
+
+The production build is generated in the `build/` directory.
+
+## Infrastructure Cleanup
+
+To remove the associated Amplify backend infrastructure:
+
+```bash
+amplify delete
+```
+
+Review the resources before confirming deletion.
+
+## Compatibility
+
+The project uses AWS Amplify Gen 1, Amplify JavaScript v5 and Create React App.
+
+## Author
+
+**Fabio Mangano**
+
+[GitHub](https://github.com/fabiomangano)
